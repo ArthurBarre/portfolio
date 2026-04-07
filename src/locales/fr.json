@@ -1,0 +1,77 @@
+{
+  "topbar": {
+    "available": "DISPONIBLE",
+    "quarter": "T2 / 2026",
+    "basedIn": "BASÉ À",
+    "location": "MARSEILLE · FR",
+    "localTime": "HEURE LOCALE",
+    "build": "BUILD",
+    "buildVersion": "V1.0.0"
+  },
+  "nav": {
+    "brand": "ARTHUR BARRÉ — DEV FULLSTACK",
+    "about": "À PROPOS",
+    "work": "PROJETS",
+    "process": "MÉTHODE",
+    "contact": "CONTACT"
+  },
+  "hero": {
+    "label": "[ INDEX 00 ] — INTRODUCTION",
+    "title1": "Développeur",
+    "title2": "fullstack",
+    "title3": "qui construit",
+    "title4": "des outils",
+    "title5": "qui livrent.",
+    "role": "RÔLE",
+    "roleValue": "FULLSTACK · REACT · NODE",
+    "years": "EXPÉRIENCE",
+    "yearsValue": "6+ EN PRODUCTION",
+    "focus": "FOCUS",
+    "focusValue": "WEB · APIS · UX",
+    "based": "BASÉ À",
+    "basedValue": "MARSEILLE · FR",
+    "specimen": "SPÉCIMEN — 01",
+    "counter": "[ COMPTEUR ]",
+    "selected": "PROJETS SÉLECTIONNÉS",
+    "stacks": "REACT · NODE.JS"
+  },
+  "about": {
+    "label": "[ 01 ] — À PROPOS",
+    "title": "Je conçois et développe des produits web de bout en bout.",
+    "profile": "— PROFIL",
+    "p1": "Développeur fullstack basé à Marseille. Je suis spécialisé dans la création d'interfaces React soignées soutenues par des APIs Node.js robustes. Je porte une attention particulière à la typographie, la performance, l'accessibilité, et à livrer des produits agréables à utiliser.",
+    "p2": "Je travaille avec des fondateurs, studios et équipes produit — du premier croquis au déploiement en production.",
+    "stack": "— STACK"
+  },
+  "work": {
+    "label": "[ 02 ] — PROJETS SÉLECTIONNÉS",
+    "range": "2022 — 2026",
+    "count": "{{n}} PROJETS",
+    "scroll": "↓ DÉFILER"
+  },
+  "process": {
+    "label": "[ 03 ] — MÉTHODE",
+    "step1": { "label": "[ 03.A ] — ÉTAPE 01", "title": "Découvrir", "text": "Comprendre le problème, les utilisateurs, les contraintes. Esquisser la solution avant d'écrire la moindre ligne." },
+    "step2": { "label": "[ 03.B ] — ÉTAPE 02", "title": "Concevoir", "text": "Construire l'interface avec soin : typographie, hiérarchie, motion, accessibilité. Prototyper, itérer." },
+    "step3": { "label": "[ 03.C ] — ÉTAPE 03", "title": "Coder",     "text": "Composants React propres et API Node typée. Tester, refactorer, documenter." },
+    "step4": { "label": "[ 03.D ] — ÉTAPE 04", "title": "Livrer",    "text": "Dockeriser, déployer sur un VPS, monitorer. Transmettre ou maintenir. Le site est vivant." }
+  },
+  "contact": {
+    "label": "[ 04 ] — CONTACT",
+    "title1": "Construisons",
+    "title2": "ensemble",
+    "title3": "quelque chose",
+    "title4": "de solide.",
+    "email": "EMAIL",
+    "github": "GITHUB",
+    "linkedin": "LINKEDIN"
+  },
+  "footer": {
+    "stack": "STACK",
+    "stackValue": "VITE · REACT · SUPABASE",
+    "hosted": "HÉBERGÉ",
+    "hostedValue": "SELF · VPS",
+    "updated": "MAJ",
+    "scrollTop": "RETOUR HAUT"
+  }
+}

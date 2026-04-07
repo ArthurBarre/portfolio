@@ -1,0 +1,77 @@
+{
+  "topbar": {
+    "available": "AVAILABLE FOR WORK",
+    "quarter": "Q2 / 2026",
+    "basedIn": "BASED IN",
+    "location": "MARSEILLE · FR",
+    "localTime": "LOCAL TIME",
+    "build": "BUILD",
+    "buildVersion": "V1.0.0"
+  },
+  "nav": {
+    "brand": "ARTHUR BARRÉ — FULLSTACK DEV",
+    "about": "ABOUT",
+    "work": "WORK",
+    "process": "PROCESS",
+    "contact": "CONTACT"
+  },
+  "hero": {
+    "label": "[ INDEX 00 ] — INTRODUCTION",
+    "title1": "Fullstack",
+    "title2": "developer",
+    "title3": "building",
+    "title4": "tools",
+    "title5": "that ship.",
+    "role": "ROLE",
+    "roleValue": "FULLSTACK · REACT · NODE",
+    "years": "YEARS",
+    "yearsValue": "6+ IN PRODUCTION",
+    "focus": "FOCUS",
+    "focusValue": "WEB APPS · APIS · UX",
+    "based": "BASED",
+    "basedValue": "MARSEILLE · FR",
+    "specimen": "SPECIMEN — 01",
+    "counter": "[ COUNTER ]",
+    "selected": "SELECTED PROJECTS",
+    "stacks": "REACT · NODE.JS"
+  },
+  "about": {
+    "label": "[ 01 ] — ABOUT",
+    "title": "I design and build web products end-to-end.",
+    "profile": "— PROFILE",
+    "p1": "Fullstack developer based in Marseille. I specialise in building well-crafted React interfaces backed by robust Node.js APIs. I care about typography, performance, accessibility, and shipping things that actually feel good to use.",
+    "p2": "I work with founders, studios, and product teams — from first sketch to production deployment.",
+    "stack": "— STACK"
+  },
+  "work": {
+    "label": "[ 02 ] — SELECTED WORK",
+    "range": "2022 — 2026",
+    "count": "{{n}} PROJECTS",
+    "scroll": "↓ SCROLL"
+  },
+  "process": {
+    "label": "[ 03 ] — PROCESS",
+    "step1": { "label": "[ 03.A ] — STEP 01", "title": "Discover", "text": "Understand the problem, the users, the constraints. Sketch the shape of the solution before any code." },
+    "step2": { "label": "[ 03.B ] — STEP 02", "title": "Design",  "text": "Build the interface with care: typography, hierarchy, motion, accessibility. Prototype, iterate." },
+    "step3": { "label": "[ 03.C ] — STEP 03", "title": "Build",   "text": "Code clean React components and a typed Node API. Test, refactor, document." },
+    "step4": { "label": "[ 03.D ] — STEP 04", "title": "Ship",    "text": "Dockerise, deploy on a VPS, monitor. Hand-off or maintain. The site is alive." }
+  },
+  "contact": {
+    "label": "[ 04 ] — CONTACT",
+    "title1": "Let's",
+    "title2": "build",
+    "title3": "something",
+    "title4": "solid.",
+    "email": "EMAIL",
+    "github": "GITHUB",
+    "linkedin": "LINKEDIN"
+  },
+  "footer": {
+    "stack": "STACK",
+    "stackValue": "VITE · REACT · SUPABASE",
+    "hosted": "HOSTED",
+    "hostedValue": "SELF · VPS",
+    "updated": "UPDATED",
+    "scrollTop": "SCROLL TOP"
+  }
+}

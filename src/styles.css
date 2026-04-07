@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background: #F4F2EC;
+    color: #0A0A0A;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  a { color: inherit; text-decoration: none; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .frame { @apply border border-ink m-4 min-h-[calc(100vh-2rem)]; }
+  .label { @apply font-mono text-[10px] tracking-[0.08em] uppercase text-muted; }
+  .hairline { @apply border-ink; border-width: 1px; }
+  .cell-row { @apply border-b border-ink; }
+  .cell { @apply border-r border-ink; }
+  .cell:last-child { @apply border-r-0; }
+  .input {
+    @apply w-full border-b border-ink bg-transparent py-2 font-mono text-sm outline-none focus:border-accent mt-1;
+  }
+  .accent-pulse {
+    box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.18);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.18); }
+  50%      { box-shadow: 0 0 0 6px rgba(255, 77, 0, 0.05); }
+}
+
+/* link hover invert */
+.row-link { transition: background 0.15s, color 0.15s; }
+.row-link:hover { background: #0A0A0A; color: #F4F2EC; }
+.row-link:hover .label { color: #F4F2EC; }
