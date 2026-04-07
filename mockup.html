@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Arthur Barré — Fullstack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F2EC;
+    --ink:#0A0A0A;
+    --line:#0A0A0A;
+    --muted:#6B6B66;
+    --accent:#FF4D00;
+    --accent-2:#0033FF;
+    --hair:1px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.45}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
+
+  /* ───────── layout grid ───────── */
+  .frame{
+    border:var(--hair) solid var(--line);
+    margin:16px;
+    min-height:calc(100vh - 32px);
+  }
+  .row{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:var(--hair) solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .cell{border-right:var(--hair) solid var(--line);padding:14px 16px}
+  .cell:last-child{border-right:none}
+
+  .label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* ───────── topbar ───────── */
+  .topbar{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:var(--hair) solid var(--line)}
+  .topbar > div{padding:12px 16px;border-right:var(--hair) solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
+  .topbar > div:last-child{border-right:none}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;vertical-align:middle;margin-right:6px;box-shadow:0 0 0 3px rgba(255,77,0,.18);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,77,0,.18)}50%{box-shadow:0 0 0 6px rgba(255,77,0,.05)}}
+  .accent{color:var(--accent)}
+  .accent-bg{background:var(--accent);color:#fff}
+
+  /* ───────── nav ───────── */
+  nav.main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;border-bottom:var(--hair) solid var(--line)}
+  nav.main > *{padding:18px 16px;border-right:var(--hair) solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  nav.main > *:last-child{border-right:none}
+  nav.main a:hover{background:var(--ink);color:var(--bg)}
+  nav.main .brand{font-weight:700;font-size:13px}
+
+  /* ───────── hero ───────── */
+  .hero{display:grid;grid-template-columns:7fr 5fr;border-bottom:var(--hair) solid var(--line)}
+  .hero .lead{padding:48px 32px;border-right:var(--hair) solid var(--line)}
+  .hero h1{font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(48px,7.5vw,118px);line-height:.92;letter-spacing:-.04em;margin-top:18px}
+  .hero h1 em{font-style:italic;font-weight:300;color:var(--accent)}
+  .hero .meta{padding:24px 32px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;border-top:var(--hair) solid var(--line)}
+  .hero .meta b{display:block;color:var(--muted);font-weight:400;margin-bottom:4px}
+  .hero .side{display:flex;flex-direction:column}
+  .hero .spec{padding:20px 24px;border-bottom:var(--hair) solid var(--line);flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .hero .spec:last-child{border-bottom:none}
+  .hero .spec .num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em}
+  .hero .spec .val{font-family:'Inter',sans-serif;font-size:32px;font-weight:300;letter-spacing:-.02em;margin-top:24px}
+
+  /* ───────── illustration line svg ───────── */
+  .draw{width:100%;height:auto;display:block}
+
+  /* ───────── about / expertise ───────── */
+  section.about{display:grid;grid-template-columns:3fr 4fr 5fr;border-bottom:var(--hair) solid var(--line)}
+  section.about > div{padding:32px;border-right:var(--hair) solid var(--line)}
+  section.about > div:last-child{border-right:none}
+  section.about h2{font-family:'Inter',sans-serif;font-weight:400;font-size:24px;letter-spacing:-.01em;margin-top:16px;line-height:1.25}
+  section.about p{margin-top:18px;color:#1a1a1a;max-width:46ch}
+  .stack{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:var(--hair) solid var(--line)}
+  .stack > div{border-bottom:var(--hair) solid var(--line);border-right:var(--hair) solid var(--line);padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+  .stack > div:nth-child(2n){border-right:none}
+  .stack > div::before{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%}
+  .stack > div.hl::before{background:var(--accent)}
+
+  /* ───────── work index ───────── */
+  section.work .head{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:var(--hair) solid var(--line)}
+  section.work .head > div{padding:18px 16px;border-right:var(--hair) solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  section.work .head > div:last-child{border-right:none}
+  .project{display:grid;grid-template-columns:80px 1fr 1.2fr 1fr 200px 80px;border-bottom:var(--hair) solid var(--line);align-items:stretch;transition:background .15s,color .15s}
+  .project:last-child{border-bottom:none}
+  .project > div{padding:24px 16px;border-right:var(--hair) solid var(--line);display:flex;align-items:center}
+  .project > div:last-child{border-right:none;justify-content:flex-end}
+  .project:hover{background:var(--ink);color:var(--bg)}
+  .project:hover .label{color:var(--bg)}
+  .project .num{font-family:'JetBrains Mono',monospace;font-size:14px}
+  .project .title{font-family:'Inter',sans-serif;font-size:22px;font-weight:400;letter-spacing:-.01em}
+  .project .desc{font-size:13px;max-width:36ch}
+  .project .stk{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.04em;flex-wrap:wrap;gap:6px;display:flex}
+  .project .stk span{border:var(--hair) solid currentColor;padding:3px 7px;border-radius:999px}
+  .project .yr{font-family:'JetBrains Mono',monospace;font-size:11px}
+  .arrow{width:22px;height:22px;border:var(--hair) solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+
+  /* ───────── process ───────── */
+  section.process{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:var(--hair) solid var(--line)}
+  section.process > div{padding:28px 20px 32px;border-right:var(--hair) solid var(--line);min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+  section.process > div:last-child{border-right:none}
+  section.process h3{font-family:'Inter',sans-serif;font-weight:400;font-size:22px;letter-spacing:-.01em;margin-top:14px}
+  section.process p{font-size:12.5px;margin-top:12px;color:#1a1a1a;max-width:34ch}
+
+  /* ───────── contact ───────── */
+  section.contact{display:grid;grid-template-columns:7fr 5fr;border-bottom:var(--hair) solid var(--line)}
+  section.contact .lead{padding:56px 32px;border-right:var(--hair) solid var(--line)}
+  section.contact h2{font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.03em;margin-top:14px}
+  section.contact h2 em{font-style:italic}
+  section.contact .links{display:flex;flex-direction:column}
+  section.contact .links a{padding:22px 24px;border-bottom:var(--hair) solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+  section.contact .links a:last-child{border-bottom:none}
+  section.contact .links a:hover{background:var(--ink);color:var(--bg)}
+
+  /* ───────── footer ───────── */
+  footer{display:grid;grid-template-columns:repeat(6,1fr)}
+  footer > div{padding:14px 16px;border-right:var(--hair) solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  footer > div:last-child{border-right:none}
+  footer b{display:block;color:var(--ink);font-weight:500;margin-top:4px;font-size:11px}
+
+  /* ───────── responsive ───────── */
+  @media (max-width: 900px){
+    .hero,section.about,section.work .head,.project,section.process,section.contact{grid-template-columns:1fr !important}
+    .topbar,nav.main,footer{grid-template-columns:1fr 1fr !important}
+    .topbar > div,nav.main > *,footer > div,.hero .lead,.hero .side .spec,section.about > div,.project > div,section.process > div,section.contact .lead{border-right:none !important;border-bottom:var(--hair) solid var(--line)}
+    .hero h1{font-size:56px}
+    .project > div{padding:14px 16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <!-- ───────── topbar ───────── -->
+  <div class="topbar">
+    <div><span><span class="dot"></span>AVAILABLE FOR WORK</span><span>Q2 / 2026</span></div>
+    <div><span>BASED IN</span><span>MARSEILLE · FR</span></div>
+    <div><span>LOCAL TIME</span><span id="clock">— : —</span></div>
+    <div><span>BUILD</span><span>V0.1.0 · MOCKUP</span></div>
+  </div>
+
+  <!-- ───────── nav ───────── -->
+  <nav class="main">
+    <a class="brand" href="#top">ARTHUR BARRÉ — FULLSTACK DEV</a>
+    <a href="#about">[01] ABOUT</a>
+    <a href="#work">[02] WORK</a>
+    <a href="#process">[03] PROCESS</a>
+    <a href="#contact">[04] CONTACT</a>
+    <a href="#">EN / FR</a>
+  </nav>
+
+  <!-- ───────── hero ───────── -->
+  <section class="hero" id="top">
+    <div>
+      <div class="lead">
+        <div class="label">[ INDEX 00 ] — INTRODUCTION</div>
+        <h1>Fullstack<br/>developer<br/><em>building</em> tools<br/>that ship.</h1>
+      </div>
+      <div class="meta">
+        <div><b>ROLE</b>FULLSTACK · REACT · NODE</div>
+        <div><b>YEARS</b>6+ IN PRODUCTION</div>
+        <div><b>FOCUS</b>WEB APPS · APIS · UX</div>
+        <div><b>BASED</b><span class="accent">MARSEILLE · FR</span></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="spec">
+        <div>
+          <div class="num">[ FIG. A ]</div>
+          <div class="label" style="margin-top:4px">SPECIMEN — 01</div>
+        </div>
+        <svg class="draw" viewBox="0 0 300 180" fill="none" stroke="#0A0A0A" stroke-width="1.2">
+          <rect x="10" y="10" width="280" height="160"/>
+          <circle cx="150" cy="90" r="60"/>
+          <circle cx="150" cy="90" r="38" stroke="#FF4D00" stroke-width="1.6"/>
+          <circle cx="150" cy="90" r="6" fill="#FF4D00" stroke="none"/>
+          <line x1="10" y1="10" x2="290" y2="170"/>
+          <line x1="290" y1="10" x2="10" y2="170"/>
+          <text x="14" y="24" font-family="JetBrains Mono" font-size="8">A</text>
+          <text x="282" y="168" font-family="JetBrains Mono" font-size="8" text-anchor="end">B</text>
+          <text x="156" y="94" font-family="JetBrains Mono" font-size="7" fill="#FF4D00" stroke="none">●</text>
+        </svg>
+      </div>
+      <div class="spec">
+        <div class="num">[ COUNTER ]</div>
+        <div>
+          <div class="val"><span class="accent">05</span></div>
+          <div class="label" style="margin-top:6px">SELECTED PROJECTS</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="num">[ COUNTER ]</div>
+        <div>
+          <div class="val">2 STACKS</div>
+          <div class="label" style="margin-top:6px">REACT · NODE.JS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── about ───────── -->
+  <section class="about" id="about">
+    <div>
+      <div class="label">[ 01 ] — ABOUT</div>
+      <h2>I design and build web products end-to-end.</h2>
+    </div>
+    <div>
+      <div class="label">— PROFILE</div>
+      <p>Fullstack developer based in Paris. I specialise in building well-crafted React interfaces backed by robust Node.js APIs. I care about typography, performance, accessibility, and shipping things that actually feel good to use.</p>
+      <p>I work with founders, studios, and product teams — from first sketch to production deployment.</p>
+    </div>
+    <div>
+      <div class="label">— STACK</div>
+      <div class="stack">
+        <div class="hl">REACT</div><div class="hl">NODE.JS</div>
+        <div>TYPESCRIPT</div><div>NESTJS</div>
+        <div>VITE</div><div>POSTGRES</div>
+        <div>TAILWIND</div><div>SUPABASE</div>
+        <div>FRAMER MOTION</div><div>DOCKER</div>
+        <div>WEBFLOW</div><div>VPS / LINUX</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── work ───────── -->
+  <section class="work" id="work">
+    <div class="head">
+      <div>[ 02 ] — SELECTED WORK</div>
+      <div>2022 — 2026</div>
+      <div>05 PROJECTS</div>
+      <div style="text-align:right">↓ SCROLL</div>
+    </div>
+
+    <a class="project" href="https://freedge.app" target="_blank" rel="noopener">
+      <div class="num">01</div>
+      <div class="title">freedge.app</div>
+      <div class="desc">Smart fridge & food-waste app — fullstack build, API design and UI.</div>
+      <div class="stk"><span>REACT</span><span>NODE</span><span>POSTGRES</span></div>
+      <div class="yr">FULLSTACK · 2024</div>
+      <div><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="project" href="https://anne-sophie-rouault.fr" target="_blank" rel="noopener">
+      <div class="num">02</div>
+      <div class="title">anne-sophie-rouault.fr</div>
+      <div class="desc">Editorial portfolio site — design, dev and deployment.</div>
+      <div class="stk"><span>REACT</span><span>VITE</span><span>CMS</span></div>
+      <div class="yr">DESIGN + DEV · 2024</div>
+      <div><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="project" href="https://becauselifefestival.webflow.io/" target="_blank" rel="noopener">
+      <div class="num">03</div>
+      <div class="title">because life festival</div>
+      <div class="desc">Festival landing — Webflow build with custom interactions.</div>
+      <div class="stk"><span>WEBFLOW</span><span>JS</span><span>GSAP</span></div>
+      <div class="yr">WEBFLOW · 2023</div>
+      <div><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="project" href="https://rebours.studio" target="_blank" rel="noopener">
+      <div class="num">04</div>
+      <div class="title">rebours.studio</div>
+      <div class="desc">Studio website with motion-driven layout and content system.</div>
+      <div class="stk"><span>REACT</span><span>NODE</span><span>MOTION</span></div>
+      <div class="yr">FULLSTACK · 2023</div>
+      <div><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="project" href="https://douzoute.arthurbarre.fr" target="_blank" rel="noopener">
+      <div class="num">05</div>
+      <div class="title">douzoute</div>
+      <div class="desc">Personal experiment — playground for UI ideas and motion.</div>
+      <div class="stk"><span>REACT</span><span>THREE</span><span>EXPERIMENTAL</span></div>
+      <div class="yr">SIDE PROJECT · 2025</div>
+      <div><span class="arrow">↗</span></div>
+    </a>
+  </section>
+
+  <!-- ───────── process ───────── -->
+  <section class="process" id="process">
+    <div>
+      <div class="label">[ 03.A ] — STEP 01</div>
+      <h3>Discover</h3>
+      <p>Understand the problem, the users, the constraints. Sketch the shape of the solution before any code.</p>
+    </div>
+    <div>
+      <div class="label">[ 03.B ] — STEP 02</div>
+      <h3>Design</h3>
+      <p>Build the interface with care: typography, hierarchy, motion, accessibility. Prototype, iterate.</p>
+    </div>
+    <div>
+      <div class="label">[ 03.C ] — STEP 03</div>
+      <h3>Build</h3>
+      <p>Code clean React components and a typed Node API. Test, refactor, document.</p>
+    </div>
+    <div class="accent-bg" style="color:#fff">
+      <div class="label" style="color:rgba(255,255,255,.7)">[ 03.D ] — STEP 04</div>
+      <h3>Ship</h3>
+      <p style="color:#fff">Dockerise, deploy on a VPS, monitor. Hand-off or maintain. The site is alive.</p>
+    </div>
+  </section>
+
+  <!-- ───────── contact ───────── -->
+  <section class="contact" id="contact">
+    <div class="lead">
+      <div class="label">[ 04 ] — CONTACT</div>
+      <h2>Let's <em style="color:var(--accent)">build</em><br/>something<br/>solid.</h2>
+    </div>
+    <div class="links">
+      <a href="mailto:arthurbarre.js@gmail.com"><span>EMAIL</span><span>ARTHURBARRE.JS@GMAIL.COM ↗</span></a>
+      <a href="#"><span>GITHUB</span><span>@ARTHURBARRE ↗</span></a>
+      <a href="#"><span>LINKEDIN</span><span>/IN/ARTHUR-BARRÉ ↗</span></a>
+      <a href="#"><span>READ.CV</span><span>READ.CV/ARTHUR ↗</span></a>
+    </div>
+  </section>
+
+  <!-- ───────── footer ───────── -->
+  <footer>
+    <div>© 2026<b>ARTHUR BARRÉ</b></div>
+    <div>BUILD<b>V0.1.0 · MOCKUP</b></div>
+    <div>STACK<b>VITE · REACT · NESTJS</b></div>
+    <div>HOSTED<b>SELF · VPS</b></div>
+    <div>UPDATED<b>APR 2026</b></div>
+    <div style="text-align:right">SCROLL TOP<b><a href="#top">↑</a></b></div>
+  </footer>
+
+</div>
+
+<script>
+  // local clock
+  function tick(){
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2,'0');
+    const mm = String(d.getMinutes()).padStart(2,'0');
+    const ss = String(d.getSeconds()).padStart(2,'0');
+    document.getElementById('clock').textContent = hh+':'+mm+':'+ss+' CET';
+  }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
