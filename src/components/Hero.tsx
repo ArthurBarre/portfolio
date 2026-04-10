@@ -32,23 +32,31 @@ export default function Hero({ projectCount }: { projectCount: number }) {
 
       <div className="md:col-span-5 flex flex-col">
         <div className="border-b border-ink p-6 flex flex-col justify-between flex-1">
-          <div>
-            <div className="font-mono text-[11px] tracking-[0.08em]">[ FIG. A ]</div>
-            <div className="label mt-1">{t('hero.specimen')}</div>
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="font-mono text-[11px] tracking-[0.08em]">[ FIG. A ]</div>
+              <div className="label mt-1">{t('hero.specimen')}</div>
+            </div>
+            <div className="font-mono text-[9px] text-muted tracking-[0.06em] text-right">
+              800×800 — JPG<br />MARSEILLE, FR
+            </div>
           </div>
-          <svg viewBox="0 0 300 180" fill="none" stroke="#0A0A0A" strokeWidth="1.2" className="w-full h-auto mt-4">
-            <rect x="10" y="10" width="280" height="160" />
-            <circle cx="150" cy="90" r="60" />
-            <motion.circle
-              cx="150" cy="90" r="38" stroke="#FF4D00" strokeWidth="1.6"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.5, delay: 0.4 }}
+          <motion.div
+            className="relative mt-4 border border-ink overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.3 }}
+          >
+            <img
+              src="/photo-arthur.jpg"
+              alt="Arthur Barré"
+              className="w-full h-auto block grayscale"
             />
-            <circle cx="150" cy="90" r="6" fill="#FF4D00" stroke="none" />
-            <line x1="10" y1="10" x2="290" y2="170" />
-            <line x1="290" y1="10" x2="10" y2="170" />
-            <text x="14" y="24" fontFamily="JetBrains Mono" fontSize="8">A</text>
-            <text x="282" y="168" fontFamily="JetBrains Mono" fontSize="8" textAnchor="end">B</text>
-          </svg>
+            <div className="absolute bottom-0 left-0 right-0 px-3 py-2 flex justify-between font-mono text-[9px] tracking-[0.06em] text-white/70 bg-gradient-to-t from-black/60 to-transparent">
+              <span>ARTHUR BARRÉ</span>
+              <span className="text-accent">● REC</span>
+            </div>
+          </motion.div>
         </div>
         <div className="border-b border-ink p-6 flex flex-col justify-between flex-1">
           <div className="font-mono text-[11px] tracking-[0.08em]">{t('hero.counter')}</div>
